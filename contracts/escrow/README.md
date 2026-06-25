@@ -36,6 +36,20 @@ Rust/Soroban escrow contract for TalentTrust freelancer milestones.
 - `get_reputation(freelancer) -> Option<ReputationRecord>`
 - `get_pending_reputation_credits(freelancer) -> u32`
 
+### Protocol Fee Read API
+
+- `get_protocol_fee_bps() -> u32` — Returns the current protocol fee rate in basis points (0–10 000).  
+  The value is written by `set_protocol_fee_bps` and read at milestone release time.  
+  No authentication required. Returns `0` when no fee rate has been configured.  
+  Bumps the persistent TTL on access.
+
+- `get_accumulated_protocol_fees() -> i128` — Returns the total protocol fees accumulated across all released milestones.  
+  Denominated in stroops (same unit as milestone amounts).  
+  No authentication required. Returns `0` when no fees have been accumulated yet.  
+  Bumps the persistent TTL on access.
+
+These entrypoints let off-chain dashboards and indexers read the current fee configuration and accrued revenue without scraping raw ledger entries.
+
 ## Important Integration Notes
 
 - `release_milestone` currently validates milestone state and available balance,
